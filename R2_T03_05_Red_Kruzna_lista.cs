@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using System.Collections.Generic;                       // Zbog LinkedList
 class R2_T03_05_Red_Kruzna_lista
 {
     static void Main()
@@ -34,15 +34,17 @@ class R2_T03_05_Red_Kruzna_lista
             }
         }
 
-        int prvi = a.First.Value;
-        a.RemoveFirst();
-        a.AddLast(prvi);
-        while (a.Count > 0)
+        int vodja = a.First.Value;                      // Prebacujemo vodju na kraj linkovane liste: Uzimamo vrednost vodje sa
+        a.RemoveFirst();                                // Izbacujemo vodju sa pocetka linkovane liste
+        a.AddLast(vodja);                               // Dodajemo vodju na kraj linkovane liste
+
+        while (a.Count > 0)                             // Sve dok ima elemenata u linkovanoj listi (igraca u kolu)
         {
-            Console.Write(a.Last.Value + " ");
-            a.RemoveLast();
+            Console.Write(a.Last.Value + " ");          // Stampamo vrednost poslednjeg elementa iz linkovane liste (FIFO)
+            a.RemoveLast();                             // Izbacujemo poslednji element iz linkovane liste
         }
     }
 }
 
 // https://petlja.org/sr-Latn-RS/biblioteka/r/Zbirka2/kruzna_lista
+// https://github.com/draganilicnis/R2_T03_06_Red/blob/main/R2_T03_05_Red_Kruzna_lista.cs
